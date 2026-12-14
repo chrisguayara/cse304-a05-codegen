@@ -42,9 +42,7 @@ class CodegenError(Exception):
     pass
 
 
-# ---------------------------------------------------------------------------
-# 1. Storage layout
-# ---------------------------------------------------------------------------
+
 class Layout:
     def __init__(self):
         self.static_offset = {}     # field id -> offset from sap
@@ -82,7 +80,7 @@ class Layout:
 
 
 def method_label(m):
-    if m.id < 0:                       # built-in In/Out methods have negative ids
+    if m.id < 0:                      
         return f"M_{m.name}_b{-m.id}"
     return f"M_{m.name}_{m.id}"
 
@@ -101,9 +99,7 @@ class Labels:
         return self.counts[kind]
 
 
-# ---------------------------------------------------------------------------
-# 2. Code for one method / constructor
-# ---------------------------------------------------------------------------
+
 class FunctionGen:
     def __init__(self, gen, cls, member, label, is_static, return_type, title):
         self.gen = gen
@@ -125,7 +121,6 @@ class FunctionGen:
             if v.id not in self.reg_of:
                 self.reg_of[v.id] = self.new_temp()
 
-    # ---- helpers ---------------------------------------------------------
     def new_temp(self):
         r = f"t{self.temp_count}"
         self.temp_count += 1
@@ -161,7 +156,7 @@ class FunctionGen:
             self.emit('ret')            # void methods / constructors fall off the end
         return self.fn
 
-    # ---- statements ------------------------------------------------------
+    #
     def gen_stmt(self, s):
         handler = getattr(self, 'stmt_' + type(s).__name__, None)
         if handler is None:
@@ -305,7 +300,7 @@ class FunctionGen:
         elif e.op in self.COMPARE:
             self.emit(p + self.COMPARE[e.op], r, left, right)
         elif e.op in ('eq', 'neq'):
-            # no equality instruction: (l >= r) * (l <= r) is 1 exactly when l == r
+            
             le = self.new_temp()
             self.emit(p + 'geq', r, left, right)
             self.emit(p + 'leq', le, left, right)
@@ -389,7 +384,6 @@ class FunctionGen:
     def expr_FieldAccessExpr(self, e):
         return self.load(('heap',) + self.field_address(e))
 
-    # ---- calls -----------------------------------------------------------
     def call_sequence(self, target, values, live_temps, comment):
         """values[i] goes to a<i>. live_temps: temporaries to preserve."""
         # A value already in its own target register needs no move; any other
@@ -456,9 +450,6 @@ class FunctionGen:
         return obj
 
 
-# ---------------------------------------------------------------------------
-# 3. Whole program
-# ---------------------------------------------------------------------------
 class ProgramGen:
     def __init__(self):
         self.layout = Layout()
