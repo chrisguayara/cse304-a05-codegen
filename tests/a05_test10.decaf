@@ -1,0 +1,21 @@
+class A
+{
+    public static int count;
+
+    public static int inc(int n)
+    {
+        A.count = A.count + n;
+        return A.count;
+    }
+}
+
+class a05_test10
+{
+    public static void main()
+    {
+        int x;
+        A.count = 0;
+        x = A.inc(5);
+        x = A.inc(7);
+    }
+}

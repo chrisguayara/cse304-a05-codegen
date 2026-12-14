@@ -1,0 +1,18 @@
+class a05_test07
+{
+    public static int add(int x, int y)
+    {
+        return x + y;
+    }
+
+    public static void main()
+    {
+        int i;
+        int j;
+        int k;
+
+        i = 10;
+        j = 20;
+        k = a05_test07.add(i, j);
+    }
+}

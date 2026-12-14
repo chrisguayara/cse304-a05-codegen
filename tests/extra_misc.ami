@@ -1,0 +1,258 @@
+# ========== Class B ==========
+
+# ========== Class C ==========
+
+# ========== Class D ==========
+
+# constructor D (id 1)
+C_1:
+    move_immed_i t0, 0    # offset of field w
+    move_immed_i t1, 1
+    hstore a0, t0, t1    # store into Field-access(This, w, 1)
+    move_immed_i t2, 2    # offset of field y
+    move_immed_i t3, 2
+    hstore a0, t2, t3    # store into Field-access(This, y, 4)
+    move_immed_i t4, 3    # offset of field z
+    move_immed_i t5, 3
+    hstore a0, t4, t5    # store into Field-access(This, z, 6)
+    move_immed_i t6, 4    # offset of field x
+    move_immed_i t7, 4
+    hstore a0, t6, t7    # store into Field-access(This, x, 7)
+    move_immed_i t8, 1    # offset of field x
+    move_immed_i t9, 5
+    hstore a0, t8, t9    # store into Field-access(Super, x, 2)
+    ret
+
+# ========== Class extra_misc ==========
+
+# method extra_misc.main (id 1)
+M_main_1:
+    move_immed_i t8, 0
+    move t0, t8    # store into Variable(1)
+    move_immed_i t9, 0
+    move t1, t9    # store into Variable(2)
+    move_immed_i t10, 0
+    move t2, t10    # store into Variable(3)
+    move_immed_i t11, 0
+    move t3, t11    # store into Variable(4)
+while_1_cond:
+    move_immed_i t12, 1
+    bz t12, while_1_end    # loop condition false -> exit
+    move_immed_i t13, 1
+    iadd t14, t0, t13
+    move t15, t0    # value before update
+    move t0, t14    # store into Variable(1)
+    move_immed_i t16, 3
+    igeq t17, t0, t16
+    ileq t18, t0, t16
+    imul t17, t17, t18    # 1 if equal
+    bz t17, if_1_else    # if condition false -> else
+    jmp while_1_cond    # continue
+    jmp if_1_end
+if_1_else:
+if_1_end:
+    move_immed_i t19, 6
+    igt t20, t0, t19
+    bz t20, if_2_else    # if condition false -> else
+    jmp while_1_end    # break
+    jmp if_2_end
+if_2_else:
+if_2_end:
+    iadd t21, t1, t0
+    move t1, t21    # store into Variable(2)
+    jmp while_1_cond
+while_1_end:
+    move_immed_i t22, 3
+    itof t23, t22
+    move t4, t23    # store into Variable(5)
+    move_immed_i t25, 8
+    igeq t26, t0, t25
+    ileq t27, t0, t25
+    imul t26, t26, t27    # 1 if equal
+    move_immed_i t28, 1
+    isub t26, t28, t26    # 1 if not equal
+    move t24, t26
+    bnz t24, or_1_end    # short circuit
+    move_immed_i t29, 1
+    move_immed_i t30, 0
+    idiv t31, t29, t30
+    move_immed_i t32, 0
+    igt t33, t31, t32
+    move t24, t33
+or_1_end:
+    move t5, t24    # store into Variable(6)
+    move_immed_i t35, 7
+    igeq t36, t0, t35
+    ileq t37, t0, t35
+    imul t36, t36, t37    # 1 if equal
+    move t34, t36
+    bz t34, and_1_end    # short circuit
+    move_immed_f t38, 1.5
+    flt t39, t4, t38
+    move_immed_i t41, 1
+    isub t40, t41, t39
+    move_immed_i t42, 0
+    igeq t43, t40, t42
+    ileq t44, t40, t42
+    imul t43, t43, t44    # 1 if equal
+    move t34, t43
+and_1_end:
+    move t6, t34    # store into Variable(7)
+    move_immed_i t45, 1
+    itof t46, t45
+    fadd t47, t4, t46
+    move t4, t47    # store into Variable(5)
+    move_immed_f t49, 0.0
+    fsub t48, t49, t4
+    move t4, t48    # store into Variable(5)
+    move_immed_i t50, 1
+    iadd t51, t0, t50
+    move t52, t0    # value before update
+    move t0, t51    # store into Variable(1)
+    move_immed_i t53, 1
+    iadd t54, t0, t53
+    move t0, t54    # store into Variable(1)
+    iadd t55, t52, t54
+    move t2, t55    # store into Variable(3)
+    move_immed_i t56, 1
+    isub t57, t1, t56
+    move t58, t1    # value before update
+    move t1, t57    # store into Variable(2)
+    move t3, t58    # store into Variable(4)
+    move_immed_i t59, 5
+    halloc t60, t59    # new D: 5 cells
+    save t0
+    save t1
+    save t2
+    save t3
+    save t4
+    save t5
+    save t6
+    save t7
+    save t8
+    save t9
+    save t10
+    save t11
+    save t12
+    save t13
+    save t14
+    save t15
+    save t16
+    save t17
+    save t18
+    save t19
+    save t20
+    save t21
+    save t22
+    save t23
+    save t24
+    save t25
+    save t26
+    save t27
+    save t28
+    save t29
+    save t30
+    save t31
+    save t32
+    save t33
+    save t34
+    save t35
+    save t36
+    save t37
+    save t38
+    save t39
+    save t40
+    save t41
+    save t42
+    save t43
+    save t44
+    save t45
+    save t46
+    save t47
+    save t48
+    save t49
+    save t50
+    save t51
+    save t52
+    save t53
+    save t54
+    save t55
+    save t56
+    save t57
+    save t58
+    save t60
+    move a0, t60
+    call C_1    # initializer of D
+    restore t60
+    restore t58
+    restore t57
+    restore t56
+    restore t55
+    restore t54
+    restore t53
+    restore t52
+    restore t51
+    restore t50
+    restore t49
+    restore t48
+    restore t47
+    restore t46
+    restore t45
+    restore t44
+    restore t43
+    restore t42
+    restore t41
+    restore t40
+    restore t39
+    restore t38
+    restore t37
+    restore t36
+    restore t35
+    restore t34
+    restore t33
+    restore t32
+    restore t31
+    restore t30
+    restore t29
+    restore t28
+    restore t27
+    restore t26
+    restore t25
+    restore t24
+    restore t23
+    restore t22
+    restore t21
+    restore t20
+    restore t19
+    restore t18
+    restore t17
+    restore t16
+    restore t15
+    restore t14
+    restore t13
+    restore t12
+    restore t11
+    restore t10
+    restore t9
+    restore t8
+    restore t7
+    restore t6
+    restore t5
+    restore t4
+    restore t3
+    restore t2
+    restore t1
+    restore t0
+    move t7, t60    # store into Variable(8)
+    move_immed_i t61, 0    # offset of field sx
+    move_immed_i t62, 42
+    hstore sap, t61, t62    # store into Field-access(Class-reference(C), sx, 3)
+    move_immed_i t63, 1    # offset of field sy
+    move_immed_i t64, 0    # offset of field sx
+    hload t65, sap, t64
+    move_immed_i t66, 1
+    iadd t67, t65, t66
+    hstore sap, t63, t67    # store into Field-access(Class-reference(D), sy, 5)
+    ret
+
+.static_data 2

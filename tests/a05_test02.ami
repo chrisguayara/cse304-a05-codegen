@@ -1,0 +1,63 @@
+# ========== Class a05_test02 ==========
+
+# method a05_test02.main (id 1)
+M_main_1:
+    move_immed_i t9, 10
+    move t0, t9    # store into Variable(1)
+    move_immed_i t10, 20
+    move t1, t10    # store into Variable(2)
+    iadd t11, t0, t1
+    move t2, t11    # store into Variable(3)
+    imul t12, t0, t1
+    move t2, t12    # store into Variable(3)
+    isub t13, t1, t0
+    move t2, t13    # store into Variable(3)
+    idiv t14, t1, t0
+    move t2, t14    # store into Variable(3)
+    move_immed_f t15, 10.0
+    move t3, t15    # store into Variable(4)
+    move_immed_f t16, 20.0
+    move t4, t16    # store into Variable(5)
+    fadd t17, t3, t4
+    move t5, t17    # store into Variable(6)
+    fmul t18, t3, t4
+    move t5, t18    # store into Variable(6)
+    fsub t19, t4, t3
+    move t5, t19    # store into Variable(6)
+    fdiv t20, t4, t3
+    move t5, t20    # store into Variable(6)
+    move_immed_i t21, 1
+    move t6, t21    # store into Variable(7)
+    move_immed_i t22, 0
+    move t7, t22    # store into Variable(8)
+    move t23, t6
+    bz t23, and_1_end    # short circuit
+    move t23, t7
+and_1_end:
+    move t8, t23    # store into Variable(9)
+    move t24, t6
+    bnz t24, or_1_end    # short circuit
+    move t24, t7
+or_1_end:
+    move t8, t24    # store into Variable(9)
+    ilt t25, t0, t1
+    move t8, t25    # store into Variable(9)
+    ileq t26, t0, t1
+    move t8, t26    # store into Variable(9)
+    igt t27, t0, t1
+    move t8, t27    # store into Variable(9)
+    igeq t28, t0, t1
+    move t8, t28    # store into Variable(9)
+    igeq t29, t0, t1
+    ileq t30, t0, t1
+    imul t29, t29, t30    # 1 if equal
+    move t8, t29    # store into Variable(9)
+    igeq t31, t0, t1
+    ileq t32, t0, t1
+    imul t31, t31, t32    # 1 if equal
+    move_immed_i t33, 1
+    isub t31, t33, t31    # 1 if not equal
+    move t8, t31    # store into Variable(9)
+    ret
+
+.static_data 0

@@ -1,0 +1,28 @@
+# ========== Class nrfib ==========
+
+# method nrfib.main (id 1)
+M_main_1:
+    move_immed_i t4, 5
+    move t0, t4    # store into Variable(1)
+    move_immed_i t5, 1
+    move t2, t5    # store into Variable(3)
+    move_immed_i t6, 0
+    move t3, t6    # store into Variable(4)
+    move_immed_i t7, 1
+    move t1, t7    # store into Variable(2)
+for_1_cond:
+    ilt t8, t1, t0
+    bz t8, for_1_end    # loop condition false -> exit
+    iadd t9, t3, t2
+    move t2, t9    # store into Variable(3)
+    isub t10, t2, t3
+    move t3, t10    # store into Variable(4)
+for_1_update:
+    move_immed_i t11, 1
+    iadd t12, t1, t11
+    move t1, t12    # store into Variable(2)
+    jmp for_1_cond
+for_1_end:
+    ret
+
+.static_data 0

@@ -1,0 +1,473 @@
+# ========== Class BankAccount ==========
+
+# constructor BankAccount (id 1)
+C_1:
+    move_immed_i t0, 0    # offset of field account_number
+    hstore a0, t0, a1    # store into Field-access(This, account_number, 1)
+    move_immed_i t1, 1    # offset of field balance
+    move_immed_f t2, 0.0
+    hstore a0, t1, t2    # store into Field-access(This, balance, 2)
+    ret
+
+# method BankAccount.deposit (id 1)
+M_deposit_1:
+    move_immed_i t0, 1    # offset of field balance
+    move_immed_i t1, 1    # offset of field balance
+    hload t2, a0, t1
+    fadd t3, t2, a1
+    hstore a0, t0, t3    # store into Field-access(This, balance, 2)
+    move_immed_i t4, 1    # offset of field balance
+    hload t5, a0, t4
+    move a0, t5    # return value
+    ret
+
+# method BankAccount.withdrawal (id 2)
+M_withdrawal_2:
+    move_immed_i t0, 1    # offset of field balance
+    hload t1, a0, t0
+    fgt t2, t1, a1
+    bz t2, if_1_else    # if condition false -> else
+    move_immed_i t3, 1    # offset of field balance
+    move_immed_i t4, 1    # offset of field balance
+    hload t5, a0, t4
+    fsub t6, t5, a1
+    hstore a0, t3, t6    # store into Field-access(This, balance, 2)
+    jmp if_1_end
+if_1_else:
+if_1_end:
+    move_immed_i t7, 1    # offset of field balance
+    hload t8, a0, t7
+    move a0, t8    # return value
+    ret
+
+# method BankAccount.get_balance (id 3)
+M_get_balance_3:
+    move_immed_i t0, 1    # offset of field balance
+    hload t1, a0, t0
+    move a0, t1    # return value
+    ret
+
+# ========== Class CheckingAccount ==========
+
+# constructor CheckingAccount (id 2)
+C_2:
+    move_immed_i t0, 0    # offset of field account_number
+    hstore a0, t0, a1    # store into Field-access(This, account_number, 1)
+    move_immed_i t1, 1    # offset of field balance
+    move_immed_f t2, 0.0
+    hstore a0, t1, t2    # store into Field-access(This, balance, 2)
+    move_immed_i t3, 2    # offset of field checkNumber
+    move_immed_i t4, 0
+    hstore a0, t3, t4    # store into Field-access(This, checkNumber, 3)
+    ret
+
+# method CheckingAccount.debit (id 4)
+M_debit_4:
+    move_immed_i t1, 2    # offset of field checkNumber
+    hload t2, a0, t1
+    move t0, t2    # store into Variable(2)
+    move_immed_i t3, 1    # offset of field balance
+    hload t4, a0, t3
+    flt t5, a1, t4
+    bz t5, if_2_else    # if condition false -> else
+    move_immed_i t6, 2    # offset of field checkNumber
+    hload t7, a0, t6
+    move_immed_i t8, 1
+    iadd t9, t7, t8
+    hstore a0, t6, t9    # store into Field-access(This, checkNumber, 3)
+    move_immed_i t10, 1    # offset of field balance
+    move_immed_i t11, 1    # offset of field balance
+    hload t12, a0, t11
+    fsub t13, t12, a1
+    hstore a0, t10, t13    # store into Field-access(This, balance, 2)
+    jmp if_2_end
+if_2_else:
+if_2_end:
+    move a0, t0    # return value
+    ret
+
+# ========== Class Bank ==========
+
+# method Bank.main (id 5)
+M_main_5:
+    move_immed_i t6, 3
+    halloc t7, t6    # new CheckingAccount: 3 cells
+    move_immed_i t8, 11111
+    save t0
+    save t1
+    save t2
+    save t3
+    save t4
+    save t5
+    save t7
+    move a0, t7
+    move a1, t8
+    call C_2    # initializer of CheckingAccount
+    restore t7
+    restore t5
+    restore t4
+    restore t3
+    restore t2
+    restore t1
+    restore t0
+    move t4, t7    # store into Variable(5)
+    move_immed_i t9, 3
+    halloc t10, t9    # new CheckingAccount: 3 cells
+    move_immed_i t11, 22222
+    save t0
+    save t1
+    save t2
+    save t3
+    save t4
+    save t5
+    save t6
+    save t7
+    save t8
+    save t10
+    move a0, t10
+    move a1, t11
+    call C_2    # initializer of CheckingAccount
+    restore t10
+    restore t8
+    restore t7
+    restore t6
+    restore t5
+    restore t4
+    restore t3
+    restore t2
+    restore t1
+    restore t0
+    move t5, t10    # store into Variable(6)
+    move_immed_f t12, 10000.0
+    save t0
+    save t1
+    save t2
+    save t3
+    save t4
+    save t5
+    save t6
+    save t7
+    save t8
+    save t9
+    save t10
+    save t11
+    move a0, t4
+    move a1, t12
+    call M_deposit_1    # BankAccount.deposit
+    move t13, a0    # return value
+    restore t11
+    restore t10
+    restore t9
+    restore t8
+    restore t7
+    restore t6
+    restore t5
+    restore t4
+    restore t3
+    restore t2
+    restore t1
+    restore t0
+    move t0, t13    # store into Variable(1)
+    move_immed_f t14, 100.0
+    save t0
+    save t1
+    save t2
+    save t3
+    save t4
+    save t5
+    save t6
+    save t7
+    save t8
+    save t9
+    save t10
+    save t11
+    save t12
+    save t13
+    move a0, t5
+    move a1, t14
+    call M_deposit_1    # BankAccount.deposit
+    move t15, a0    # return value
+    restore t13
+    restore t12
+    restore t11
+    restore t10
+    restore t9
+    restore t8
+    restore t7
+    restore t6
+    restore t5
+    restore t4
+    restore t3
+    restore t2
+    restore t1
+    restore t0
+    move t1, t15    # store into Variable(2)
+    save t0
+    save t1
+    save t2
+    save t3
+    save t4
+    save t5
+    save t6
+    save t7
+    save t8
+    save t9
+    save t10
+    save t11
+    save t12
+    save t13
+    save t14
+    save t15
+    move a0, t4
+    call M_get_balance_3    # BankAccount.get_balance
+    move t16, a0    # return value
+    restore t15
+    restore t14
+    restore t13
+    restore t12
+    restore t11
+    restore t10
+    restore t9
+    restore t8
+    restore t7
+    restore t6
+    restore t5
+    restore t4
+    restore t3
+    restore t2
+    restore t1
+    restore t0
+    move t0, t16    # store into Variable(1)
+    save t0
+    save t1
+    save t2
+    save t3
+    save t4
+    save t5
+    save t6
+    save t7
+    save t8
+    save t9
+    save t10
+    save t11
+    save t12
+    save t13
+    save t14
+    save t15
+    save t16
+    move a0, t5
+    call M_get_balance_3    # BankAccount.get_balance
+    move t17, a0    # return value
+    restore t16
+    restore t15
+    restore t14
+    restore t13
+    restore t12
+    restore t11
+    restore t10
+    restore t9
+    restore t8
+    restore t7
+    restore t6
+    restore t5
+    restore t4
+    restore t3
+    restore t2
+    restore t1
+    restore t0
+    move t1, t17    # store into Variable(2)
+    move_immed_f t18, 1000.0
+    save t0
+    save t1
+    save t2
+    save t3
+    save t4
+    save t5
+    save t6
+    save t7
+    save t8
+    save t9
+    save t10
+    save t11
+    save t12
+    save t13
+    save t14
+    save t15
+    save t16
+    save t17
+    move a0, t4
+    move a1, t18
+    call M_withdrawal_2    # BankAccount.withdrawal
+    move t19, a0    # return value
+    restore t17
+    restore t16
+    restore t15
+    restore t14
+    restore t13
+    restore t12
+    restore t11
+    restore t10
+    restore t9
+    restore t8
+    restore t7
+    restore t6
+    restore t5
+    restore t4
+    restore t3
+    restore t2
+    restore t1
+    restore t0
+    move t0, t19    # store into Variable(1)
+    move_immed_f t20, 1000.0
+    save t0
+    save t1
+    save t2
+    save t3
+    save t4
+    save t5
+    save t6
+    save t7
+    save t8
+    save t9
+    save t10
+    save t11
+    save t12
+    save t13
+    save t14
+    save t15
+    save t16
+    save t17
+    save t18
+    save t19
+    move a0, t5
+    move a1, t20
+    call M_withdrawal_2    # BankAccount.withdrawal
+    move t21, a0    # return value
+    restore t19
+    restore t18
+    restore t17
+    restore t16
+    restore t15
+    restore t14
+    restore t13
+    restore t12
+    restore t11
+    restore t10
+    restore t9
+    restore t8
+    restore t7
+    restore t6
+    restore t5
+    restore t4
+    restore t3
+    restore t2
+    restore t1
+    restore t0
+    move t1, t21    # store into Variable(2)
+    move_immed_f t22, 1000.0
+    save t0
+    save t1
+    save t2
+    save t3
+    save t4
+    save t5
+    save t6
+    save t7
+    save t8
+    save t9
+    save t10
+    save t11
+    save t12
+    save t13
+    save t14
+    save t15
+    save t16
+    save t17
+    save t18
+    save t19
+    save t20
+    save t21
+    move a0, t4
+    move a1, t22
+    call M_debit_4    # CheckingAccount.debit
+    move t23, a0    # return value
+    restore t21
+    restore t20
+    restore t19
+    restore t18
+    restore t17
+    restore t16
+    restore t15
+    restore t14
+    restore t13
+    restore t12
+    restore t11
+    restore t10
+    restore t9
+    restore t8
+    restore t7
+    restore t6
+    restore t5
+    restore t4
+    restore t3
+    restore t2
+    restore t1
+    restore t0
+    move t2, t23    # store into Variable(3)
+    move_immed_f t24, 1000.0
+    save t0
+    save t1
+    save t2
+    save t3
+    save t4
+    save t5
+    save t6
+    save t7
+    save t8
+    save t9
+    save t10
+    save t11
+    save t12
+    save t13
+    save t14
+    save t15
+    save t16
+    save t17
+    save t18
+    save t19
+    save t20
+    save t21
+    save t22
+    save t23
+    move a0, t5
+    move a1, t24
+    call M_debit_4    # CheckingAccount.debit
+    move t25, a0    # return value
+    restore t23
+    restore t22
+    restore t21
+    restore t20
+    restore t19
+    restore t18
+    restore t17
+    restore t16
+    restore t15
+    restore t14
+    restore t13
+    restore t12
+    restore t11
+    restore t10
+    restore t9
+    restore t8
+    restore t7
+    restore t6
+    restore t5
+    restore t4
+    restore t3
+    restore t2
+    restore t1
+    restore t0
+    move t3, t25    # store into Variable(4)
+    ret
+
+.static_data 0

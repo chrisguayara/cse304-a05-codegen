@@ -1,0 +1,24 @@
+# ========== Class a05_test06 ==========
+
+# method a05_test06.main (id 1)
+M_main_1:
+    move_immed_i t2, 0
+    move t1, t2    # store into Variable(2)
+    move_immed_i t3, 0
+    move t0, t3    # store into Variable(1)
+for_1_cond:
+    move_immed_i t4, 10
+    ilt t5, t0, t4
+    bz t5, for_1_end    # loop condition false -> exit
+    iadd t6, t1, t0
+    move t1, t6    # store into Variable(2)
+for_1_update:
+    move_immed_i t7, 1
+    iadd t8, t0, t7
+    move t9, t0    # value before update
+    move t0, t8    # store into Variable(1)
+    jmp for_1_cond
+for_1_end:
+    ret
+
+.static_data 0

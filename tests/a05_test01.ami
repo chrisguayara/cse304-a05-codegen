@@ -1,0 +1,25 @@
+# ========== Class a05_test01 ==========
+
+# method a05_test01.main (id 1)
+M_main_1:
+    move_immed_i t4, 10
+    move t0, t4    # store into Variable(1)
+    move_immed_i t6, 0
+    isub t5, t6, t0
+    move t1, t5    # store into Variable(2)
+    move_immed_i t7, 1
+    move t2, t7    # store into Variable(3)
+    move_immed_i t9, 1
+    isub t8, t9, t2
+    move t3, t8    # store into Variable(4)
+    move_immed_i t10, 1
+    iadd t11, t0, t10
+    move t12, t0    # value before update
+    move t0, t11    # store into Variable(1)
+    move_immed_i t13, 1
+    isub t14, t0, t13
+    move t15, t0    # value before update
+    move t0, t14    # store into Variable(1)
+    ret
+
+.static_data 0

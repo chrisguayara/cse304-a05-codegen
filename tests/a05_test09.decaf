@@ -1,0 +1,26 @@
+class A
+{
+    public int i;
+    public float f;
+    public boolean b;
+}
+
+class a05_test09
+{
+    public static void main()
+    {
+        int i1;
+        float f1;
+        boolean b1;
+        A a;
+
+        a = new A();
+        a.i = 10;
+        a.f = 20.0;
+        a.b = true;
+
+        i1 = a.i;
+        f1 = a.f;
+        b1 = a.b;
+    }
+}

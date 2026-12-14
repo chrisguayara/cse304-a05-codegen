@@ -1,0 +1,30 @@
+# ========== Class A ==========
+
+# ========== Class a05_test09 ==========
+
+# method a05_test09.main (id 1)
+M_main_1:
+    move_immed_i t4, 3
+    halloc t5, t4    # new A: 3 cells
+    move t3, t5    # store into Variable(4)
+    move_immed_i t6, 0    # offset of field i
+    move_immed_i t7, 10
+    hstore t3, t6, t7    # store into Field-access(Variable(4), i, 1)
+    move_immed_i t8, 1    # offset of field f
+    move_immed_f t9, 20.0
+    hstore t3, t8, t9    # store into Field-access(Variable(4), f, 2)
+    move_immed_i t10, 2    # offset of field b
+    move_immed_i t11, 1
+    hstore t3, t10, t11    # store into Field-access(Variable(4), b, 3)
+    move_immed_i t12, 0    # offset of field i
+    hload t13, t3, t12
+    move t0, t13    # store into Variable(1)
+    move_immed_i t14, 1    # offset of field f
+    hload t15, t3, t14
+    move t1, t15    # store into Variable(2)
+    move_immed_i t16, 2    # offset of field b
+    hload t17, t3, t16
+    move t2, t17    # store into Variable(3)
+    ret
+
+.static_data 0

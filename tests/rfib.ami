@@ -1,0 +1,67 @@
+# ========== Class rfib ==========
+
+# method rfib.fib (id 1)
+M_fib_1:
+    move_immed_i t0, 2
+    ileq t1, a0, t0
+    bz t1, if_1_else    # if condition false -> else
+    move_immed_i t2, 1
+    move a0, t2    # return value
+    ret
+    jmp if_1_end
+if_1_else:
+    move_immed_i t3, 1
+    isub t4, a0, t3
+    save a0
+    save t0
+    save t1
+    save t2
+    move a0, t4
+    call M_fib_1    # rfib.fib
+    move t5, a0    # return value
+    restore t2
+    restore t1
+    restore t0
+    restore a0
+    move_immed_i t6, 2
+    isub t7, a0, t6
+    save a0
+    save t0
+    save t1
+    save t2
+    save t3
+    save t4
+    save t5
+    move a0, t7
+    call M_fib_1    # rfib.fib
+    move t8, a0    # return value
+    restore t5
+    restore t4
+    restore t3
+    restore t2
+    restore t1
+    restore t0
+    restore a0
+    iadd t9, t5, t8
+    move a0, t9    # return value
+    ret
+if_1_end:
+    ret
+
+# method rfib.main (id 2)
+M_main_2:
+    move_immed_i t2, 5
+    move t0, t2    # store into Variable(1)
+    save t0
+    save t1
+    save t2
+    move a0, t0
+    call M_fib_1    # rfib.fib
+    move t3, a0    # return value
+    restore t2
+    restore t1
+    restore t0
+    move t1, t3    # store into Variable(2)
+    ret
+
+.static_data 0

@@ -1,0 +1,150 @@
+# ========== Class IntList ==========
+
+# constructor IntList (id 1)
+C_1:
+    ret
+
+# method IntList.create_list (id 1)
+M_create_list_1:
+    move_immed_i t1, 2
+    halloc t2, t1    # new IntList: 2 cells
+    save a0
+    save t0
+    save t2
+    move a0, t2
+    call C_1    # initializer of IntList
+    restore t2
+    restore t0
+    restore a0
+    move t0, t2    # store into Variable(2)
+    move_immed_i t3, 0    # offset of field value
+    hstore t0, t3, a0    # store into Field-access(Variable(2), value, 1)
+    move_immed_i t4, 1    # offset of field next
+    move_immed_i t5, -1
+    hstore t0, t4, t5    # store into Field-access(Variable(2), next, 2)
+    move a0, t0    # return value
+    ret
+
+# method IntList.insert (id 2)
+M_insert_2:
+    move t1, a1
+    save a0
+    save a1
+    save t0
+    move a0, t1
+    call M_create_list_1    # IntList.create_list
+    move t2, a0    # return value
+    restore t0
+    restore a1
+    restore a0
+    move t0, t2    # store into Variable(2)
+    move_immed_i t3, 1    # offset of field next
+    hstore t0, t3, a0    # store into Field-access(Variable(2), next, 2)
+    move a0, t0    # return value
+    ret
+
+# method IntList.search (id 3)
+M_search_3:
+    move_immed_i t0, 0    # offset of field value
+    hload t1, a0, t0
+    igeq t2, t1, a1
+    ileq t3, t1, a1
+    imul t2, t2, t3    # 1 if equal
+    bz t2, if_1_else    # if condition false -> else
+    move_immed_i t4, 1
+    move a0, t4    # return value
+    ret
+    jmp if_1_end
+if_1_else:
+    move_immed_i t5, 1    # offset of field next
+    hload t6, a0, t5
+    move_immed_i t7, -1
+    igeq t8, t6, t7
+    ileq t9, t6, t7
+    imul t8, t8, t9    # 1 if equal
+    bz t8, if_2_else    # if condition false -> else
+    move_immed_i t10, 0
+    move a0, t10    # return value
+    ret
+    jmp if_2_end
+if_2_else:
+    move_immed_i t11, 1    # offset of field next
+    hload t12, a0, t11
+    save a0
+    save a1
+    save t0
+    save t1
+    save t2
+    save t3
+    save t4
+    save t5
+    save t6
+    save t7
+    save t8
+    save t9
+    save t10
+    move a0, t12
+    call M_search_3    # IntList.search
+    move t13, a0    # return value
+    restore t10
+    restore t9
+    restore t8
+    restore t7
+    restore t6
+    restore t5
+    restore t4
+    restore t3
+    restore t2
+    restore t1
+    restore t0
+    restore a1
+    restore a0
+    move a0, t13    # return value
+    ret
+if_2_end:
+if_1_end:
+    ret
+
+# method IntList.length (id 4)
+M_length_4:
+    move_immed_i t0, 1    # offset of field next
+    hload t1, a0, t0
+    move_immed_i t2, -1
+    igeq t3, t1, t2
+    ileq t4, t1, t2
+    imul t3, t3, t4    # 1 if equal
+    bz t3, if_3_else    # if condition false -> else
+    move_immed_i t5, 1
+    move a0, t5    # return value
+    ret
+    jmp if_3_end
+if_3_else:
+    move_immed_i t6, 1
+    move_immed_i t7, 1    # offset of field next
+    hload t8, a0, t7
+    save a0
+    save t0
+    save t1
+    save t2
+    save t3
+    save t4
+    save t5
+    save t6
+    move a0, t8
+    call M_length_4    # IntList.length
+    move t9, a0    # return value
+    restore t6
+    restore t5
+    restore t4
+    restore t3
+    restore t2
+    restore t1
+    restore t0
+    restore a0
+    iadd t10, t6, t9
+    move a0, t10    # return value
+    ret
+if_3_end:
+    ret
+
+.static_data 0

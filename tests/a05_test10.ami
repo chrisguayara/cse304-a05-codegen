@@ -1,0 +1,50 @@
+# ========== Class A ==========
+
+# method A.inc (id 1)
+M_inc_1:
+    move_immed_i t0, 0    # offset of field count
+    move_immed_i t1, 0    # offset of field count
+    hload t2, sap, t1
+    iadd t3, t2, a0
+    hstore sap, t0, t3    # store into Field-access(Class-reference(A), count, 1)
+    move_immed_i t4, 0    # offset of field count
+    hload t5, sap, t4
+    move a0, t5    # return value
+    ret
+
+# ========== Class a05_test10 ==========
+
+# method a05_test10.main (id 2)
+M_main_2:
+    move_immed_i t1, 0    # offset of field count
+    move_immed_i t2, 0
+    hstore sap, t1, t2    # store into Field-access(Class-reference(A), count, 1)
+    move_immed_i t3, 5
+    save t0
+    save t1
+    save t2
+    move a0, t3
+    call M_inc_1    # A.inc
+    move t4, a0    # return value
+    restore t2
+    restore t1
+    restore t0
+    move t0, t4    # store into Variable(1)
+    move_immed_i t5, 7
+    save t0
+    save t1
+    save t2
+    save t3
+    save t4
+    move a0, t5
+    call M_inc_1    # A.inc
+    move t6, a0    # return value
+    restore t4
+    restore t3
+    restore t2
+    restore t1
+    restore t0
+    move t0, t6    # store into Variable(1)
+    ret
+
+.static_data 1

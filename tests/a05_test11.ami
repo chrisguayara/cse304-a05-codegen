@@ -1,0 +1,98 @@
+# ========== Class Point ==========
+
+# constructor Point (id 1)
+C_1:
+    move_immed_i t0, 0    # offset of field x
+    hstore a0, t0, a1    # store into Field-access(This, x, 1)
+    move_immed_i t1, 1    # offset of field y
+    hstore a0, t1, a2    # store into Field-access(This, y, 2)
+    ret
+
+# method Point.sum (id 1)
+M_sum_1:
+    move_immed_i t0, 0    # offset of field x
+    hload t1, a0, t0
+    move_immed_i t2, 1    # offset of field y
+    hload t3, a0, t2
+    iadd t4, t1, t3
+    move a0, t4    # return value
+    ret
+
+# method Point.scale (id 2)
+M_scale_2:
+    save a0
+    save a1
+    call M_sum_1    # Point.sum
+    move t0, a0    # return value
+    restore a1
+    restore a0
+    itof t1, t0
+    fmul t2, t1, a1
+    move a0, t2    # return value
+    ret
+
+# ========== Class a05_test11 ==========
+
+# method a05_test11.main (id 3)
+M_main_3:
+    move_immed_i t3, 2
+    halloc t4, t3    # new Point: 2 cells
+    move_immed_i t5, 3
+    move_immed_i t6, 4
+    save t0
+    save t1
+    save t2
+    save t4
+    move a0, t4
+    move a1, t5
+    move a2, t6
+    call C_1    # initializer of Point
+    restore t4
+    restore t2
+    restore t1
+    restore t0
+    move t0, t4    # store into Variable(1)
+    save t0
+    save t1
+    save t2
+    save t3
+    save t4
+    save t5
+    save t6
+    move a0, t0
+    call M_sum_1    # Point.sum
+    move t7, a0    # return value
+    restore t6
+    restore t5
+    restore t4
+    restore t3
+    restore t2
+    restore t1
+    restore t0
+    move t1, t7    # store into Variable(2)
+    move_immed_i t8, 2
+    itof t9, t8
+    save t0
+    save t1
+    save t2
+    save t3
+    save t4
+    save t5
+    save t6
+    save t7
+    move a0, t0
+    move a1, t9
+    call M_scale_2    # Point.scale
+    move t10, a0    # return value
+    restore t7
+    restore t6
+    restore t5
+    restore t4
+    restore t3
+    restore t2
+    restore t1
+    restore t0
+    move t2, t10    # store into Variable(3)
+    ret
+
+.static_data 0

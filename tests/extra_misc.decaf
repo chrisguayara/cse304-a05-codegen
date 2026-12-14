@@ -1,0 +1,24 @@
+class B { public int w; public int x; public static int sx; }
+class C extends B { public int y; public static int sy; }
+class D extends C {
+    public int z; public int x;
+    public D() { this.w = 1; this.y = 2; this.z = 3; this.x = 4; super.x = 5; }
+}
+class extra_misc
+{
+    public static void main()
+    {
+        int i; int j; int k; int n; float f; boolean b; boolean c; D d;
+        i = 0; j = 0; k = 0; n = 0;
+        while (true) { i++; if (i == 3) continue; if (i > 6) break; j = j + i; }
+        f = 3;
+        b = (i != 8) || (1 / 0 > 0);
+        c = (i == 7) && !(f < 1.5) == false;
+        f = f + 1;
+        f = -f;
+        k = i++ + ++i;
+        n = j--;
+        d = new D();
+        C.sx = 42; D.sy = C.sx + 1;
+    }
+}

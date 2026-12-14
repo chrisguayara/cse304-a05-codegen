@@ -1,0 +1,30 @@
+# ========== Class A ==========
+
+# ========== Class a05_test08 ==========
+
+# method a05_test08.main (id 1)
+M_main_1:
+    move_immed_i t6, 10
+    move t0, t6    # store into Variable(1)
+    move_immed_f t7, 20.0
+    move t2, t7    # store into Variable(3)
+    move_immed_i t8, 0
+    move t4, t8    # store into Variable(5)
+    move_immed_i t9, 0    # offset of field i
+    hstore sap, t9, t0    # store into Field-access(Class-reference(A), i, 1)
+    move_immed_i t10, 1    # offset of field f
+    hstore sap, t10, t2    # store into Field-access(Class-reference(A), f, 2)
+    move_immed_i t11, 2    # offset of field b
+    hstore sap, t11, t4    # store into Field-access(Class-reference(A), b, 3)
+    move_immed_i t12, 0    # offset of field i
+    hload t13, sap, t12
+    move t1, t13    # store into Variable(2)
+    move_immed_i t14, 1    # offset of field f
+    hload t15, sap, t14
+    move t3, t15    # store into Variable(4)
+    move_immed_i t16, 2    # offset of field b
+    hload t17, sap, t16
+    move t5, t17    # store into Variable(6)
+    ret
+
+.static_data 3

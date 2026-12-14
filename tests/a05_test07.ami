@@ -1,0 +1,32 @@
+# ========== Class a05_test07 ==========
+
+# method a05_test07.add (id 1)
+M_add_1:
+    iadd t0, a0, a1
+    move a0, t0    # return value
+    ret
+
+# method a05_test07.main (id 2)
+M_main_2:
+    move_immed_i t3, 10
+    move t0, t3    # store into Variable(1)
+    move_immed_i t4, 20
+    move t1, t4    # store into Variable(2)
+    save t0
+    save t1
+    save t2
+    save t3
+    save t4
+    move a0, t0
+    move a1, t1
+    call M_add_1    # a05_test07.add
+    move t5, a0    # return value
+    restore t4
+    restore t3
+    restore t2
+    restore t1
+    restore t0
+    move t2, t5    # store into Variable(3)
+    ret
+
+.static_data 0
