@@ -35,6 +35,9 @@ M_scale_2:
 
 # method a05_test11.main (id 3)
 M_main_3:
+    move_immed_i t0, 0    # initialize local p
+    move_immed_i t1, 0    # initialize local s
+    move_immed_f t2, 0.0    # initialize local f
     move_immed_i t3, 2
     halloc t4, t3    # new Point: 2 cells
     move_immed_i t5, 3
@@ -55,17 +58,9 @@ M_main_3:
     save t0
     save t1
     save t2
-    save t3
-    save t4
-    save t5
-    save t6
     move a0, t0
     call M_sum_1    # Point.sum
     move t7, a0    # return value
-    restore t6
-    restore t5
-    restore t4
-    restore t3
     restore t2
     restore t1
     restore t0
@@ -75,20 +70,10 @@ M_main_3:
     save t0
     save t1
     save t2
-    save t3
-    save t4
-    save t5
-    save t6
-    save t7
     move a0, t0
     move a1, t9
     call M_scale_2    # Point.scale
     move t10, a0    # return value
-    restore t7
-    restore t6
-    restore t5
-    restore t4
-    restore t3
     restore t2
     restore t1
     restore t0

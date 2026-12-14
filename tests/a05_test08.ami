@@ -4,6 +4,12 @@
 
 # method a05_test08.main (id 1)
 M_main_1:
+    move_immed_i t0, 0    # initialize local i1
+    move_immed_i t1, 0    # initialize local i2
+    move_immed_f t2, 0.0    # initialize local f1
+    move_immed_f t3, 0.0    # initialize local f2
+    move_immed_i t4, 0    # initialize local b1
+    move_immed_i t5, 0    # initialize local b2
     move_immed_i t6, 10
     move t0, t6    # store into Variable(1)
     move_immed_f t7, 20.0

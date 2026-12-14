@@ -55,15 +55,19 @@ USAGE
 STORAGE AND CALLING CONVENTIONS
 - Static method: formals in a0, a1, ...  Instance method and constructor:
   this in a0, formals in a1, a2, ...
-- Every local variable gets its own temporary register (t0, t1, ...) when its
-  method starts; intermediate values get fresh temporaries after those.
-  Temporaries are numbered from t0 again in every function.
+- Every local variable gets its own temporary register (t0, t1, ...) and is
+  set to 0 (0.0 for float) when its method starts, so no register is ever read
+  or saved before it is written. Intermediate values get fresh temporaries
+  after those. Temporaries are numbered from t0 again in every function.
 - Labels: methods M_<name>_<id>, constructors (initializer functions) C_<id>.
   Generated labels are unique across the program: if_<n>_else / if_<n>_end,
   while_<n>_cond / _end, for_<n>_cond / _update / _end, and_<n>_end,
   or_<n>_end.
 - Calls: the actuals are evaluated first. The caller then saves its own argument
-  registers and the temporaries that are live across the call, moves the
+  registers and the temporaries that are live across the call (the locals, plus
+  values of the current statement that are still pending, such as an operand
+  already computed or a field offset; temporaries of earlier statements and of
+  finished subexpressions are dead and are not saved), moves the
   actuals into a0, a1, ..., calls, copies a return value out of a0 into a fresh
   temporary, and restores in reverse order. A value that is already in an
   argument register other than its target is first copied to a temporary, so
@@ -100,6 +104,8 @@ TRANSLATION NOTES / DESIGN DECISIONS
   method is compiled as a normal static call to M_<name>_b<k>, and an empty stub
   (just ret) is emitted for each built-in method the program uses. Built-ins keep
   their negative ids from A04, so user method ids start at 1.
+- Float constants are printed in positional notation (0.00001, never 1e-05).
+- No jmp is emitted right after a return at the end of an if branch.
 - String constants are not supported (as the handout allows); one reaching code
   generation gives "Code generation error: ..." and exit status 1.
 

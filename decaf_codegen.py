@@ -28,6 +28,7 @@ Conventions
     restores in reverse order.
 """
 import sys
+from decimal import Decimal
 
 import decaf_ast as ast
 import decaf_absmc as am
@@ -110,6 +111,8 @@ class FunctionGen:
         self.vars = {v.id: v for v in member.variables}
         self.temp_count = 0
         self.loops = []                 # (continue label, break label)
+        self.dead = set()               # temporaries whose value is no longer needed
+        self.stmt_base = 0              # first temporary of the current statement
 
         # registers for formals and locals
         self.reg_of = {}
@@ -117,9 +120,12 @@ class FunctionGen:
         for i, vid in enumerate(member.formals):
             self.reg_of[vid] = f"a{i + first}"
         self.num_arg_regs = len(member.formals) + first
+        self.locals = []
         for v in member.variables:
             if v.id not in self.reg_of:
                 self.reg_of[v.id] = self.new_temp()
+                self.locals.append(v)
+        self.num_locals = self.temp_count
 
     def new_temp(self):
         r = f"t{self.temp_count}"
@@ -139,7 +145,7 @@ class FunctionGen:
 
     def const_float(self, value):
         r = self.new_temp()
-        self.emit('move_immed_f', r, value)
+        self.emit('move_immed_f', r, float_literal(value))
         return r
 
     def convert(self, reg, from_t, to_t):
@@ -151,6 +157,14 @@ class FunctionGen:
         return reg
 
     def run(self):
+        # Give every local a value up front, so no register is ever read
+        # (or saved around a call) before it has been written.
+        for v in self.locals:
+            r = self.reg_of[v.id]
+            if v.type == T_FLOAT:
+                self.emit('move_immed_f', r, '0.0', comment=f"initialize local {v.name}")
+            else:
+                self.emit('move_immed_i', r, 0, comment=f"initialize local {v.name}")
         self.gen_stmt(self.member.body)
         if not self.fn.last_is_ret():
             self.emit('ret')            # void methods / constructors fall off the end
@@ -161,6 +175,7 @@ class FunctionGen:
         handler = getattr(self, 'stmt_' + type(s).__name__, None)
         if handler is None:
             raise CodegenError(f"no code generation rule for {type(s).__name__}")
+        self.stmt_base = self.temp_count    # temporaries of earlier statements are dead
         handler(s)
 
     def stmt_BlockStmt(self, s):
@@ -179,7 +194,8 @@ class FunctionGen:
         c = self.gen_expr(s.cond)
         self.emit('bz', c, else_l, comment="if condition false -> else")
         self.gen_stmt(s.then)
-        self.emit('jmp', end_l)
+        if not self.fn.last_is_ret():   # no jump needed right after a return
+            self.emit('jmp', end_l)
         self.label(else_l)
         self.gen_stmt(s.els)
         self.label(end_l)
@@ -203,6 +219,7 @@ class FunctionGen:
             self.gen_expr(s.init)
         self.label(cond_l)
         if s.cond is not None:
+            self.stmt_base = self.temp_count
             c = self.gen_expr(s.cond)
             self.emit('bz', c, end_l, comment="loop condition false -> exit")
         self.loops.append((upd_l, end_l))
@@ -210,6 +227,7 @@ class FunctionGen:
         self.loops.pop()
         self.label(upd_l)
         if s.update is not None:
+            self.stmt_base = self.temp_count
             self.gen_expr(s.update)
         self.emit('jmp', cond_l)
         self.label(end_l)
@@ -236,7 +254,15 @@ class FunctionGen:
         handler = getattr(self, 'expr_' + type(e).__name__, None)
         if handler is None:
             raise CodegenError(f"no code generation rule for {type(e).__name__}")
-        return handler(e)
+        before = self.temp_count
+        r = handler(e)
+        # Every temporary this expression created, other than its result, has
+        # been consumed; such temporaries are not saved around later calls.
+        for i in range(before, self.temp_count):
+            t = f"t{i}"
+            if t != r:
+                self.dead.add(t)
+        return r
 
     def expr_ConstExpr(self, e):
         if e.kind == 'int':
@@ -410,7 +436,15 @@ class FunctionGen:
             self.emit('restore', r)
 
     def live_before(self, count):
-        return [f"t{i}" for i in range(count)]
+        """Temporaries that hold a value needed after a call starting at temp
+        number 'count': the locals, plus the pending values of the current
+        statement (already computed operands, field offsets, ...). Temporaries
+        of earlier statements or of finished subexpressions are dead, and may
+        never have been written (e.g. in a branch that was not taken)."""
+        live = [f"t{i}" for i in range(self.num_locals)]
+        live += [f"t{i}" for i in range(max(self.stmt_base, self.num_locals), count)
+                 if f"t{i}" not in self.dead]
+        return live
 
     def expr_MethodCallExpr(self, e):
         start = self.temp_count
@@ -448,6 +482,12 @@ class FunctionGen:
                                        f"initializer of {e.class_name}")
             self.restore_all(saved)
         return obj
+
+
+def float_literal(value):
+    """Positional notation (0.00001, not 1e-05) for move_immed_f."""
+    text = format(Decimal(repr(float(value))), 'f')
+    return text if '.' in text else text + '.0'
 
 
 class ProgramGen:

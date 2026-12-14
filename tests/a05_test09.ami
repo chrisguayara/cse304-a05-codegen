@@ -4,6 +4,10 @@
 
 # method a05_test09.main (id 1)
 M_main_1:
+    move_immed_i t0, 0    # initialize local i1
+    move_immed_f t1, 0.0    # initialize local f1
+    move_immed_i t2, 0    # initialize local b1
+    move_immed_i t3, 0    # initialize local a
     move_immed_i t4, 3
     halloc t5, t4    # new A: 3 cells
     move t3, t5    # store into Variable(4)

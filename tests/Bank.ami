@@ -63,6 +63,7 @@ C_2:
 
 # method CheckingAccount.debit (id 4)
 M_debit_4:
+    move_immed_i t0, 0    # initialize local ccn
     move_immed_i t1, 2    # offset of field checkNumber
     hload t2, a0, t1
     move t0, t2    # store into Variable(2)
@@ -90,6 +91,12 @@ if_2_end:
 
 # method Bank.main (id 5)
 M_main_5:
+    move_immed_f t0, 0.0    # initialize local x
+    move_immed_f t1, 0.0    # initialize local y
+    move_immed_i t2, 0    # initialize local z
+    move_immed_i t3, 0    # initialize local w
+    move_immed_i t4, 0    # initialize local ca1
+    move_immed_i t5, 0    # initialize local ca2
     move_immed_i t6, 3
     halloc t7, t6    # new CheckingAccount: 3 cells
     move_immed_i t8, 11111
@@ -120,17 +127,11 @@ M_main_5:
     save t3
     save t4
     save t5
-    save t6
-    save t7
-    save t8
     save t10
     move a0, t10
     move a1, t11
     call C_2    # initializer of CheckingAccount
     restore t10
-    restore t8
-    restore t7
-    restore t6
     restore t5
     restore t4
     restore t3
@@ -145,22 +146,10 @@ M_main_5:
     save t3
     save t4
     save t5
-    save t6
-    save t7
-    save t8
-    save t9
-    save t10
-    save t11
     move a0, t4
     move a1, t12
     call M_deposit_1    # BankAccount.deposit
     move t13, a0    # return value
-    restore t11
-    restore t10
-    restore t9
-    restore t8
-    restore t7
-    restore t6
     restore t5
     restore t4
     restore t3
@@ -175,26 +164,10 @@ M_main_5:
     save t3
     save t4
     save t5
-    save t6
-    save t7
-    save t8
-    save t9
-    save t10
-    save t11
-    save t12
-    save t13
     move a0, t5
     move a1, t14
     call M_deposit_1    # BankAccount.deposit
     move t15, a0    # return value
-    restore t13
-    restore t12
-    restore t11
-    restore t10
-    restore t9
-    restore t8
-    restore t7
-    restore t6
     restore t5
     restore t4
     restore t3
@@ -208,29 +181,9 @@ M_main_5:
     save t3
     save t4
     save t5
-    save t6
-    save t7
-    save t8
-    save t9
-    save t10
-    save t11
-    save t12
-    save t13
-    save t14
-    save t15
     move a0, t4
     call M_get_balance_3    # BankAccount.get_balance
     move t16, a0    # return value
-    restore t15
-    restore t14
-    restore t13
-    restore t12
-    restore t11
-    restore t10
-    restore t9
-    restore t8
-    restore t7
-    restore t6
     restore t5
     restore t4
     restore t3
@@ -244,31 +197,9 @@ M_main_5:
     save t3
     save t4
     save t5
-    save t6
-    save t7
-    save t8
-    save t9
-    save t10
-    save t11
-    save t12
-    save t13
-    save t14
-    save t15
-    save t16
     move a0, t5
     call M_get_balance_3    # BankAccount.get_balance
     move t17, a0    # return value
-    restore t16
-    restore t15
-    restore t14
-    restore t13
-    restore t12
-    restore t11
-    restore t10
-    restore t9
-    restore t8
-    restore t7
-    restore t6
     restore t5
     restore t4
     restore t3
@@ -283,34 +214,10 @@ M_main_5:
     save t3
     save t4
     save t5
-    save t6
-    save t7
-    save t8
-    save t9
-    save t10
-    save t11
-    save t12
-    save t13
-    save t14
-    save t15
-    save t16
-    save t17
     move a0, t4
     move a1, t18
     call M_withdrawal_2    # BankAccount.withdrawal
     move t19, a0    # return value
-    restore t17
-    restore t16
-    restore t15
-    restore t14
-    restore t13
-    restore t12
-    restore t11
-    restore t10
-    restore t9
-    restore t8
-    restore t7
-    restore t6
     restore t5
     restore t4
     restore t3
@@ -325,38 +232,10 @@ M_main_5:
     save t3
     save t4
     save t5
-    save t6
-    save t7
-    save t8
-    save t9
-    save t10
-    save t11
-    save t12
-    save t13
-    save t14
-    save t15
-    save t16
-    save t17
-    save t18
-    save t19
     move a0, t5
     move a1, t20
     call M_withdrawal_2    # BankAccount.withdrawal
     move t21, a0    # return value
-    restore t19
-    restore t18
-    restore t17
-    restore t16
-    restore t15
-    restore t14
-    restore t13
-    restore t12
-    restore t11
-    restore t10
-    restore t9
-    restore t8
-    restore t7
-    restore t6
     restore t5
     restore t4
     restore t3
@@ -371,42 +250,10 @@ M_main_5:
     save t3
     save t4
     save t5
-    save t6
-    save t7
-    save t8
-    save t9
-    save t10
-    save t11
-    save t12
-    save t13
-    save t14
-    save t15
-    save t16
-    save t17
-    save t18
-    save t19
-    save t20
-    save t21
     move a0, t4
     move a1, t22
     call M_debit_4    # CheckingAccount.debit
     move t23, a0    # return value
-    restore t21
-    restore t20
-    restore t19
-    restore t18
-    restore t17
-    restore t16
-    restore t15
-    restore t14
-    restore t13
-    restore t12
-    restore t11
-    restore t10
-    restore t9
-    restore t8
-    restore t7
-    restore t6
     restore t5
     restore t4
     restore t3
@@ -421,46 +268,10 @@ M_main_5:
     save t3
     save t4
     save t5
-    save t6
-    save t7
-    save t8
-    save t9
-    save t10
-    save t11
-    save t12
-    save t13
-    save t14
-    save t15
-    save t16
-    save t17
-    save t18
-    save t19
-    save t20
-    save t21
-    save t22
-    save t23
     move a0, t5
     move a1, t24
     call M_debit_4    # CheckingAccount.debit
     move t25, a0    # return value
-    restore t23
-    restore t22
-    restore t21
-    restore t20
-    restore t19
-    restore t18
-    restore t17
-    restore t16
-    restore t15
-    restore t14
-    restore t13
-    restore t12
-    restore t11
-    restore t10
-    restore t9
-    restore t8
-    restore t7
-    restore t6
     restore t5
     restore t4
     restore t3
